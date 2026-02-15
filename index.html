@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>VUE</title>
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/estilos.css" />
+        <link rel="stylesheet" href="css/gokuStyle.css">
+        <script src="https://unpkg.com/axios@1.13.2/dist/axios.min.js"></script>
+       
+    </head>
+    <body>
+        <header class="bg-success text-center text-white">
+            <span class="h2">VUE</span>
+        </header>
+ 
+        <section class="container-fluid text-center" id="contenedor">
+            <div class="row">
+                <h2 class="col-12">VUE API Personajes DragonBall</h2>
+
+                <div class="card col-2"
+                    v-for="personaje in personajesFiltrados"
+                    :key="personaje.id">
+
+                    <img class="card-img-top"
+                        :src="personaje.image"
+                        :title="personaje.name">
+
+                    <div class="card-body">
+                        <h5>{{personaje.name}}</h5>
+                        <p>Ki: {{personaje.ki}}</p>
+                        <p>Raza: {{personaje.race}}</p>
+
+                        <button class="btn btn-primary"
+                                @click="mostrarDescripcion(personaje)">
+                            Ver más...
+                        </button>
+                    </div>
+                </div>
+            </div> 
+
+
+            <div class="card col-4 offset-4 mt-4"
+                v-if="personajeSeleccionado">
+
+                <div class="card-body text-center">
+                    <h4>{{personajeSeleccionado.name}}</h4>
+
+                    <img class="img-fluid" :src="personajeSeleccionado.image" :title="personajeSeleccionado.name">
+                    <p class="mt-3"> <strong>Descripción:</strong>
+                        {{personajeSeleccionado.description}}
+                    </p>
+
+                    <button class="btn btn-danger" @click="ocultarDescripcion">
+                        ✖️
+                    </button>
+                </div>
+            </div>
+              
+        <div class="bg-dark text-center text-white">
+            <div class="container d-flex justify-content-between">
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Saiyan')">Saiyans</button>
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Human')">Human</button>
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Namekian')">Namekian</button>
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Android')">Android</button>
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Frieza Race')">Frieza Race</button>
+
+            </div>
+            <span class="h2">Frameworks</span>
+        </div>
+        </section>
+ 
+        <script src="js/vue3.js"></script>
+        <!--https://github.com/axios/axios-->
+        <script src="js/funciones.js"></script>
+        <script src="js/axios.min.js"></script>
+    </body>
+</html>
